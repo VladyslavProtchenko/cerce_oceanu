@@ -1,0 +1,127 @@
+{
+  "back": "Wróć",
+  "currency": "zł",
+  "see-all": "Zobacz wszystkie",
+  "name": "Serce Oceanu",
+  "week-days": "pn-pt",
+  "weekend-days": "sb-nd",
+  "language": {
+    "change-language": "Język",
+    "labelUA": "Ukrainiański",
+    "labelPL": "Polski"
+  },
+  "header": {
+    "work-hours": "Godziny pracy",
+    "work-hours-description": "pn-pt",
+    "home": "Główna",
+    "delivery": "Dostawa",
+    "about-us": "O nas",
+    "catalogue": "Asortyment",
+    "basket": "Koszyk",
+    "contact": "Kontakt",
+    "chilled": "Produkty chłodzone",
+    "frozen": "Produkty zamrożone",
+    "ready": "Produkty gotowe",
+    "marinated": "Produkty marinowane",
+    "snacks": "Snacki",
+    "menu": "Menu",
+    "navigation": "Nawigacja",
+    "personal": "Osobiste",
+    "profile": "Profil",
+    "favorites": "Ulubione",
+    "contacts": "Kontakty do zamówienia",
+    "contacts-title": "Prowadzimy zamówienia",
+    "support": "Wsparcie",
+    "phone": "+48 884 826 064",
+    "email": "info@serceoceanu.com.pl"
+  },
+  "footer": {
+    "contacts": "Kontakty",
+    "work-time": "Godziny pracy",
+    "we-in-social-networks": "Mamy w mediach"
+  },
+  "about-us": {
+    "description": "To rodzinny biznes, stworzony na podstawie szacunku dla tradycji i wierzącym w to, że jedzenie łączy ludzi. Dla nas szczególnie cenne momenty, kiedy cała rodzina zbiera się przy jednym stole. Wierzymy, że wysokiej jakości produkty morskie mogą dać bliskim radosć, ciepło i smak prawdziwego świątecznego obiadu.",
+    "our": "Nasze",
+    "our2": "Nasza",
+    "values": "wartości",
+    "history": "Historia",
+    "card1": {
+      "title": "Czystość bez kompromisów",
+      "description": "Każdy produkt jest wybierany z najwyższą starannością, aby otrzymać tylko najlepsze."
+    },
+    "card2": {
+      "title": "Siła tradycji rodzinnych",
+      "description": "Wybieramy to, co byśmy dali na własny sto."
+    },
+    "card3": {
+      "title": "Zaufanie i otwartość",
+      "description": "Prawdziwość w pracy i przejrzystość w każdej szczegółowej części — podstawa naszych relacji z klientami."
+    },
+    "card4": {
+      "title": "Troska o każdego",
+      "description": "Jesteśmy obok na każdym etapie — od wyboru produktu do jego podania na twoim stole."
+    },
+    "card5": {
+      "title": "Momenty, które łączą",
+      "description": "Nasze produkty morskie są stworzone, aby każda kolacja była małym świętem dla całej rodziny."
+    },
+    "trust": {  
+      "title": "Zaufanie i otwartość",
+      "p1": "Prawdziwość w pracy i przejrzystość w każdej szczegółowej części — podstawa naszych relacji z klientami.",
+      "p2": "Wtedy postanowiliśmy zrobić krok sami: znaleźć i przywieść produkty, które przypominają o domu. Na początek tylko dla siebie, a z czasem — i dla innych. Okazało się, że ich jest wiele — tych, którzy chcą poczuć spokój i święto przy swoim stole.",
+      "p31": "Tak zaczęła się nasza historia. Dziś oferujemy nie tylko",
+      "p32": "ale i świeżą rybę oraz produkty morskie, aby",
+      "p33": "różnorodność, smak i trochę radości.",
+      "span1": "ulubione produkty z dzieciństwa,",
+      "span2": "każda rodzina mogła dodać do swojego stołu "
+    },
+    "statistics1": "W Polsce już poczuło się to ciepło i miłość dzięki naszym produktom.",
+    "statistics2": "Dokładnie tego dnia rozpoczęliśmy naszą historię."
+  },
+  "delivery": {
+    "card1": {
+      "title": "Zona dostawy",
+      "description": "Wysyłamy zamówienia po całej Polsce"
+    },
+    "card2": {
+      "title": "Pakowanie",
+      "description": "Paczkomatami InPost w bezpiecznych termoboxach z chłodzącymi elementami."
+    },
+    "card3": {
+      "title": "Dostawa",
+      "description": "Dostawa zajmuje tylko 1 dzień — szybko, wygodnie i bez zbędnych problemów."
+    },
+    "card4": {
+      "title": "Dostawa kurierska",
+      "description": "Dostawa zajmuje tylko 1 dzień — szybko, wygodnie i bez zbędnych problemów."
+    },
+    "map-title": "Mapa samochodu",
+    "work-time": "Godziny pracy"
+  },
+  "catalogue": {
+    "in-stock": "W magazynie",
+    "popular-products": "Popularne",
+    "assortment": "Asortyment"
+  },
+  "profile": {  
+    "history": "Historia zamówień",
+    "addresses": "Adresy dostawy",
+    "likes": "Ulubione produkty",
+    "logout": "Wyloguj się",
+    "edit": "Edycja profilu",
+    "name": "Imię",
+    "phone": "Telefon",
+    "password": "Hasło",
+    "password-placeholder": "Wprowadź nowe hasło",
+    "confirm-password": "Potwierdź hasło",
+    "confirm-password-placeholder": "Powtórz hasło",
+    "password-hint": "Pozostaw puste, jeśli nie chcesz zmieniać hasła",
+    "save": "Zapisz zmiany",
+    
+    "no-orders": "Nie masz jeszcze żadnych zamówień",
+    "no-orders-text" : "Tutaj będą wyświetlane twoje poprzednie i aktywne zamówienia, jak tylko zrobisz pierwsze.",
+    "make-order": "Złóż zamówienie"
+  }
+}
+
