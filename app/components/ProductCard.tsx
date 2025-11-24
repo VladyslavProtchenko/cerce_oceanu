@@ -1,7 +1,7 @@
 import { PiHeart, PiHeartFill } from "react-icons/pi";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 import { FaPlus } from "react-icons/fa6";
 import { useState } from "react";
 type Product = {
@@ -19,14 +19,14 @@ export default function ProductCard({ product, selectProduct }: { product: Produ
   const [like, setLike] = useState(false);
   const [add, setAdd] = useState(false);
   const [count, setCount] = useState(1);
-  const { t } = useI18n();
+  const t = useTranslations();
 
   const handleRemove = () => {
     if(count > 1)setCount(count - 1);
     else setAdd(false);
   }
   return (
-    <div className="bg-white rounded-[20px]  p-2.5">
+    <div className="bg-white rounded-[20px]  p-2.5  transition-all duration-300 hover:scale-101">
       <div className='relative w-full h-[215px] mb-5'>
         <div className="absolute top-2.5 left-2.5 rounded-md px-2.5 py-2 bg-blue text-white text-xs inter">Новинка</div>
         <div 

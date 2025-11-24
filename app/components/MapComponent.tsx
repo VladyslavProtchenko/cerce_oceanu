@@ -1,6 +1,6 @@
 "use client";
 import { GoogleMap, Marker, useJsApiLoader } from "@react-google-maps/api";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 
 // Координаты Варшавы
 const defaultCenter = {
@@ -9,7 +9,7 @@ const defaultCenter = {
 };
 
 export default function MapWindow({width = "100%", height = "580px", center = defaultCenter }: {width?: string, height?: string, center?: {lat: number, lng: number}}) {
-  const { t } = useI18n();
+  const t = useTranslations();
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,

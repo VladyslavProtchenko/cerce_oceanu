@@ -1,8 +1,8 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
-import ProductCard from "../components/ProductCard";
+import ProductCard from "../../components/ProductCard";
 import SearchInput from "@/components/SearchInput";
 import CustomSelect from "@/components/CustomSelect";
 
@@ -19,7 +19,7 @@ type Product = {
 export default function Catalogue() {
   const searchParams = useSearchParams();
   const filter = searchParams.get('filter');
-  const { t } = useI18n();
+  const t = useTranslations();
   const header = filter ? t(`header.${filter}`) : t(`catalogue.assortment`);
   const [inStock, setInStock] = useState(false);
   const [popularProducts, setPopularProducts] = useState(false);

@@ -1,6 +1,6 @@
 "use client";
 import { TbMenu2 } from "react-icons/tb";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import {
   Sheet,
   SheetContent,
@@ -9,9 +9,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
-import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useTranslations, useLocale } from "next-intl";
+import { Link, usePathname as useIntlPathname, useRouter } from "@/lib/navigation";
+import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Filter } from "@/types/types";
 import Item from "./Item";
@@ -21,10 +21,13 @@ import { RiTelegram2Fill } from "react-icons/ri";
 import { Locale } from "@/i18n/config";
 
 export default function MobileMenu() {
-  const { locale, setLocale, t } =  useI18n();
+  const locale = useLocale() as Locale;
+  const t = useTranslations();
+  const router = useRouter();
+  const pathname = useIntlPathname();
+  const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<Filter | null>(null);
-  const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeFilter = searchParams.get('filter') as Filter | null;
 
@@ -165,8 +168,13 @@ export default function MobileMenu() {
               <Button
                 key={lang.code}
                 variant="secondary"
-                onClick={() => setLocale(lang.code)}
+                onClick={() => {
+                  startTransition(() => {
+                    router.replace(pathname, { locale: lang.code });
+                  });
+                }}
                 size="sm"
+                disabled={isPending}
                 className={`rubik w-1/2 font-light border border-transparent ${ locale === lang.code && 'border-orange text-orange'  }`}
               >
                   <span className="rubik text-sm">{lang.code === "ua" ? t('language.labelUA') : t('language.labelPL')}</span>

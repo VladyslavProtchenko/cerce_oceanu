@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { Link } from '@/lib/navigation';
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui/carousel';
 import { Button } from '@/components/ui/button';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import ProductCard from './ProductCard';
-import { useI18n } from '@/lib/i18n';
+import { useTranslations } from 'next-intl';
 type Product = {
   id: number;
   name: string;
@@ -20,7 +20,7 @@ export default function ProductsSlider({ href }: { href: string }) {
   const [api, setApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
-  const { t } = useI18n();
+  const t = useTranslations();
   useEffect(() => {
     if (!api) return;
 
@@ -97,9 +97,9 @@ export default function ProductsSlider({ href }: { href: string }) {
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-4">
+          <CarouselContent className="-ml-4 py-4">
             {products.map((product) => (
-              <CarouselItem key={product.id} className="pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+              <CarouselItem key={product.id} className="pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4 hover">
                 <ProductCard product={product} selectProduct={setSelectedProduct} />
               </CarouselItem>
             ))}

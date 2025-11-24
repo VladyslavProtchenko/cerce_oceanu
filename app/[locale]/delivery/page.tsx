@@ -1,11 +1,11 @@
 "use client";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
-import MapComponent from "../components/MapComponent";
+import MapComponent from "../../components/MapComponent";
 import { useState, useEffect } from "react";
 
 export default function Delivery() {
-  const { t } = useI18n();
+  const t = useTranslations();
   const [mapHeight, setMapHeight] = useState("580px");
 
   useEffect(() => {

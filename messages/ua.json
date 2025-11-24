@@ -5,6 +5,11 @@
   "name": "Серце Океану",
   "week-days": "пн-пт",
   "weekend-days": "сб-нд",
+  "qty": "шт",
+  "weight": "г",
+
+  "completed": "Доставлено",
+  "pending": "Готується",
   "language": {
     "change-language": "Мова",
     "labelUA": "Українська",

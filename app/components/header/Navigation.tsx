@@ -1,10 +1,9 @@
 "use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/lib/navigation";
 
 export default function Navigation() {
-  const { t } = useI18n();
+  const t = useTranslations();
   const pathname = usePathname();
   
   const navigation = [

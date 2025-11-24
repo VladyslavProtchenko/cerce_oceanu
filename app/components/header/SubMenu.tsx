@@ -1,10 +1,10 @@
-import { useI18n } from '@/lib/i18n';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import Link from 'next/link';
+import { Link } from '@/lib/navigation';
 import { useSearchParams } from 'next/navigation';
 export default function SubMenu() {
-  const { t } = useI18n();
+  const t = useTranslations();
   const searchParams = useSearchParams();
   const filter = searchParams.get('filter');
   const items = [

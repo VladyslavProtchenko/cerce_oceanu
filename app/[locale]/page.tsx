@@ -1,9 +1,9 @@
 'use client';
-import SliderSection from "./components/home-page/SliderSection";
-import CategorySection from "./components/home-page/CategorySection";
-import { useI18n } from "@/lib/i18n";
+import SliderSection from "../components/home-page/SliderSection";
+import CategorySection from "../components/home-page/CategorySection";
+import { useTranslations } from "next-intl";
 export default function Home() {
-  const { t } = useI18n();
+  const t = useTranslations();
   return (
     <>
       <div className="px-4 pt-[140px] md:pt-[160px] lg:pt-0 lg:px-0 mb-[50px] lg:mb-[100px]">

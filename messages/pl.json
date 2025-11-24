@@ -5,6 +5,12 @@
   "name": "Serce Oceanu",
   "week-days": "pn-pt",
   "weekend-days": "sb-nd",
+  "qty": "szt",
+  "weight": "g",
+  
+  "completed": "Dostarczono",
+  "pending": "W przygotowaniu",
+
   "language": {
     "change-language": "Język",
     "labelUA": "Ukrainiański",

@@ -1,14 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { CiHeart } from "react-icons/ci";
 import { BsPerson } from "react-icons/bs";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 import { TbBasket } from "react-icons/tb";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/lib/navigation";
 
 export default function Basket() {
-  const { t } = useI18n();
+  const t = useTranslations();
   const pathname = usePathname();
   const buttons = [
     {

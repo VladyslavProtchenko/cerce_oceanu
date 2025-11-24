@@ -1,11 +1,11 @@
 'use client';
 import Image from "next/image";
-import { useI18n } from "@/lib/i18n";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
 import { RiTelegram2Fill } from "react-icons/ri";
 export default function Footer() {
-  const { t } = useI18n(); 
+  const t = useTranslations(); 
 
   const nvItems = [
     {

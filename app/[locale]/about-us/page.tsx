@@ -1,8 +1,8 @@
 'use client';
 import Image from "next/image";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 export default function AboutUs() {
-  const { t } = useI18n();
+  const t = useTranslations();
 
   const cards =[
     {

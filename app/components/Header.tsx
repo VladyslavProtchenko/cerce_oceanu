@@ -1,14 +1,14 @@
 "use client";
 import Image from "next/image";
 import Language from "./header/Language";
-import { useI18n } from "@/lib/i18n";
+import { useTranslations } from "next-intl";
 import Navigation from "./header/Navigation";
 import Basket from "./header/Basket";
 import MobileMenu from "./header/MobileMenu";
-import Link from "next/link";
+import { Link } from "@/lib/navigation";
 import SubMenu from "./header/SubMenu";
 export default function Header() {
-  const { t } = useI18n(); 
+  const t = useTranslations(); 
   return (
       <header className="fixed top-1 left-0 right-0 flex flex-col justify-center gap-1 !px-2.5 z-40 container mx-auto  ">
         <div className={`${card} w-full max-w-[1420px]`}>
