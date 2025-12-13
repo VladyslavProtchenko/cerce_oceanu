@@ -1,4 +1,6 @@
 {
+  "login": "Zaloguj się do swojego konta",
+  "new": "Nowy",
   "back": "Wróć",
   "currency": "zł",
   "see-all": "Zobacz wszystkie",
@@ -7,7 +9,12 @@
   "weekend-days": "sb-nd",
   "qty": "szt",
   "weight": "g",
-  
+  "delete": "Usuń",
+  "continue":"Kontynuuj",
+  "apply": "Złóż zamówienie",
+  "total": "Razem",
+  "login-button": "Zaloguj się",
+  "login-with-google": "Zaloguj się za pomocą Google",
   "completed": "Dostarczono",
   "pending": "W przygotowaniu",
 
@@ -106,9 +113,10 @@
     "work-time": "Godziny pracy"
   },
   "catalogue": {
-    "in-stock": "W magazynie",
-    "popular-products": "Popularne",
-    "assortment": "Asortyment"
+    "cheap-products": "Tanie produkty",
+    "popular-products": "Popularne produkty",
+    "assortment": "Asortyment",
+    "recommended": "Zalecane"
   },
   "profile": {  
     "history": "Historia zamówień",
@@ -127,7 +135,78 @@
     
     "no-orders": "Nie masz jeszcze żadnych zamówień",
     "no-orders-text" : "Tutaj będą wyświetlane twoje poprzednie i aktywne zamówienia, jak tylko zrobisz pierwsze.",
-    "make-order": "Złóż zamówienie"
-  }
-}
+    "make-order": "Złóż zamówienie",
 
+    "no-addresses": "Nie masz jeszcze żadnych zapisanych adresów",
+    "no-addresses-text" : "Tutaj będą zapisane adresy, na które robisz zamówienia. Adres zostanie zapisany tutaj automatycznie po złożeniu zamówienia",
+    "address-warning": "Zachowuje się do 5 adresów. Przy dodawaniu nowego, najstarszy adres zostanie usunięty.",
+
+    "no-favorites": "Nie masz jeszcze żadnych ulubionych produktów",
+    "no-favorites-text" : "Dodaj tutaj produkty, aby wracać do nich ponownie i ponownie.",
+    "no-favorites-button": "Złóż pierwsze ulubione"
+  },
+  "basket": {
+    "title": "Twoje zamówienie",
+    "no-products": "Twój koszyk jest pusty",
+    "no-products-text": "Dodaj pierwszy produkt do swojego koszyka, aby nie był sam",
+    "no-products-button": "Zrobić zamówienie",
+    "button": "Złóż zamówienie",
+    "empty-basket-button": "Zrobić zamówienie",
+
+    "main-title": "Oformowanie zamówienia",
+    "main-tooltip": "Zaloguj się i po pierwszym zamówieniu pola zostaną wypełnione automatycznie",
+    "main-button-enter": "Zaloguj się do osobistego konta",
+    "in-basket": "W koszyk"
+  },
+  "delivery-form": {
+    "title": "Dane do dostawy",
+    "name": "Imię",
+    "surname": "Nazwisko",
+    "company": "Nazwa firmy (opcjonalnie)",
+    "address": "Ulica i numer domu*",
+    "postal-code": "Kod pocztowy*",
+    "city": "Miasto",
+    "village": "Wieś",
+    "phone" : "Numer telefonu*",
+    "phone-placeholder" : "Wprowadź numer telefonu",
+    "another-address-checkbox": "Nałożenie na inny adres",
+
+    "delivery-type": "Typ dostawy",
+    "delivery-type-1": "Samochód: (możliwa płatność gotówką)",
+    "delivery-type-2": "InPost Paczkomaty: 14,99 zł",
+    "delivery-type-3": "Kurier InPost: 18,99 zł",
+
+    "delivery-type-31": "InPost Paczkomaty: 14,99 zł",
+    "delivery-type-32": "Kurier InPost: 18,99 zł",
+
+    "post-box-title": "Paczkomat*",
+    "post-box-description": "Wybierz paczkomat",
+
+    "payment-type": "Typ płatności",
+    "payment-type-1": "Płatność kartą z PayU",
+    "payment-type-2": "Płatność online przez PayU",
+    "payment-type-3": "Blik",
+    
+    "comment": "Komentarz",
+    "comment-placeholder": "Uwagi do zamówienia",
+    "submit": "Potwierdź zamówienie",
+    "submit-final": "Złóż zamówienie",
+
+    "delivery-cost": "Koszt dostawy",
+    "order-cost": "Koszt produktów"
+  },
+  "validation": {
+    "name-min": "Imię musi zawierać minimum 2 znaki",
+    "surname-min": "Nazwisko musi zawierać minimum 2 znaki",
+    "address-min": "Adres musi zawierać minimum 5 znaków",
+    "postal-code-min": "Kod pocztowy musi zawierać minimum 4 znaki",
+    "phone-min": "Numer telefonu musi zawierać minimum 10 znaków",
+    "email-invalid": "Nieprawidłowy adres email",
+    "code-invalid": "Nieprawidłowy kod weryfikacyjny"
+  },
+  "verify-code-title": "Wprowadź kod weryfikacyjny",
+  "verify-code-description": "Wysłaliśmy kod na numer {phone}",
+  "verifying": "Weryfikacja...",
+  "verify-button": "Zweryfikuj",
+  "sending-code": "Wysyłanie kodu..."
+}

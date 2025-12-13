@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import Status from '@/components/Status';
 import { IoIosArrowForward } from 'react-icons/io'; 
+
+
 export default function OrderItem({ order }: { order: any }   ) {
   const [open, setOpen] = useState(false);
   const t = useTranslations();
@@ -27,7 +29,7 @@ export default function OrderItem({ order }: { order: any }   ) {
           )}
         >
           {order.products.map((product: any) => (
-            <Item key={product.id} product={product} />
+            <OrderItemProduct key={product.id} product={product} />
           ))}
         </div>
     </div>
@@ -37,7 +39,7 @@ export default function OrderItem({ order }: { order: any }   ) {
 
 
 
-const Item = ({ product }: { product: any }) => {
+export const OrderItemProduct = ({ product }: { product: any }) => {
   const t = useTranslations();
   return (
     <div className="flex p-2.5 bg-light rounded-2xl gap-6 items-center pr-5">

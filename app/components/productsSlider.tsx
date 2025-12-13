@@ -1,3 +1,4 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { Link } from '@/lib/navigation';
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui/carousel';
@@ -5,18 +6,10 @@ import { Button } from '@/components/ui/button';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import ProductCard from './ProductCard';
 import { useTranslations } from 'next-intl';
-type Product = {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  weight: string;
-  image: string;
-  isNew?: boolean;
-};
+import { Product } from '@/types/types';
 
-export default function ProductsSlider({ href }: { href: string }) {
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+export default function ProductsSlider({ href, products }: { href: string, products: Product[] }) {
   const [api, setApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -38,53 +31,7 @@ export default function ProductsSlider({ href }: { href: string }) {
     };
   }, [api]);
 
-  const products: Product[] = [
-    {
-      id: 1,
-      name: 'Назва',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim...',
-      price: 515,
-      weight: '290 г',
-      image: '/assets/images/street-1.png',
-      isNew: true,
-    },
-    {
-      id: 2,
-      name: 'Назва',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim...',
-      price: 515,
-      weight: '290 г',
-      image: '/assets/images/street-2.png',
-      isNew: true,
-    },
-    {
-      id: 3,
-      name: 'Назва',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim...',
-      price: 515,
-      weight: '290 г',
-      image: '/assets/images/street-3.png',
-      isNew: true,
-    },
-    {
-      id: 4,
-      name: 'Назва',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim...',
-      price: 515,
-      weight: '290 г',
-      image: '/assets/images/street-1.png',
-      isNew: true,
-    },
-    {
-      id: 5,
-      name: 'Назва',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim...',
-      price: 515,
-      weight: '290 г',
-      image: '/assets/images/street-2.png',
-      isNew: true,
-    },
-  ];
+
 
   return (
     <section className="container ">
@@ -100,7 +47,7 @@ export default function ProductsSlider({ href }: { href: string }) {
           <CarouselContent className="-ml-4 py-4">
             {products.map((product) => (
               <CarouselItem key={product.id} className="pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4 hover">
-                <ProductCard product={product} selectProduct={setSelectedProduct} />
+                <ProductCard product={product} />
               </CarouselItem>
             ))}
           </CarouselContent>

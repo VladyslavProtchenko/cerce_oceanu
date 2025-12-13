@@ -182,7 +182,7 @@ export default function MobileMenu() {
               ))}
             </div>
           </div>
-        </div>
+    </div>
       </SheetContent>
     </Sheet>
   );

@@ -1,7 +1,12 @@
-export default function Favorites() {
+
+import { getProductsByCategory } from "@/services/getProducts";
+import FavoritesList from "./FavoritesList";
+
+export default async function Favorites() {
+  const products = await getProductsByCategory();
+
   return (
-    <div>
-      <h1>Favorites</h1>
-    </div>
+    <FavoritesList products={products} />
   );
 } 
+

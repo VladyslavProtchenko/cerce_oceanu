@@ -42,7 +42,6 @@ export default function Edit() {
 
   const onSubmit = (data: ProfileFormData) => {
     console.log("Form data:", data);
-    // Тут будет логика сохранения
   };
 
   return (

@@ -7,7 +7,11 @@ import Basket from "./header/Basket";
 import MobileMenu from "./header/MobileMenu";
 import { Link } from "@/lib/navigation";
 import SubMenu from "./header/SubMenu";
+import LoginForm from "./header/auth/LoginForm";
+import { useStatesStore } from "@/store/useStatesStore";
+
 export default function Header() {
+  const { isLoginOpen } = useStatesStore();
   const t = useTranslations(); 
   return (
       <header className="fixed top-1 left-0 right-0 flex flex-col justify-center gap-1 !px-2.5 z-40 container mx-auto  ">
@@ -39,6 +43,7 @@ export default function Header() {
             </div>
           </div>
         <SubMenu />
+        {isLoginOpen && <LoginForm />}
       </header>
   );
 }

@@ -8,7 +8,7 @@ export default createMiddleware({
 });
 
 export const config = {
-  // Применять middleware ко всем путям кроме api, _next/static, _next/image, favicon.ico
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|assets).*)']
+  // Применять middleware ко всем путям кроме api, _next/static, _next/image, favicon.ico, admin, login
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|assets|admin|login).*)']
 };
 

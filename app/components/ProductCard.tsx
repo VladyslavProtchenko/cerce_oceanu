@@ -1,37 +1,47 @@
+"use client";
 import { PiHeart, PiHeartFill } from "react-icons/pi";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 import { FaPlus } from "react-icons/fa6";
 import { useState } from "react";
-type Product = {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  weight: string;
-  image: string;
-  isNew?: boolean;
-};
+import Counter from "@/components/Counter";
+import { Link } from "@/lib/navigation";
+import { useBasketStore } from "@/store/useBasketStore";
+import { Product } from "@/types/types";
 
-
-export default function ProductCard({ product, selectProduct }: { product: Product, selectProduct: (product: Product) => void }) {
-  const [like, setLike] = useState(false);
-  const [add, setAdd] = useState(false);
-  const [count, setCount] = useState(1);
+export default function ProductCard({ product }: { product: Product }) {
+  const { addToBasket, removeFromBasket, basket, changeQuantity } = useBasketStore();
+  const productInBasket = basket.find((p) => p.id === product.id);
+  const [like, setLike] = useState(product.isFavorite || false);
   const t = useTranslations();
 
-  const handleRemove = () => {
-    if(count > 1)setCount(count - 1);
-    else setAdd(false);
+  const handleRemoveFromBasket = () => {
+    if(productInBasket?.count && productInBasket.count > 1) changeQuantity(product.id, productInBasket.count - 1);
+    else removeFromBasket(product.id);
   }
+
+  const handleAddToBasket = () => {
+    addToBasket({ ...product, count: 1 });
+  }
+  const handleChangeQuantity = (count: number) => {
+    changeQuantity(product.id, count);
+  }
+
   return (
-    <div className="bg-white rounded-[20px]  p-2.5  transition-all duration-300 hover:scale-101">
+    <Link
+      href={`/catalogue/${product.id}`}
+      className="bg-white rounded-[20px] h-full p-2.5 transition-all duration-300 hover:scale-101 flex flex-col"
+    >
       <div className='relative w-full h-[215px] mb-5'>
         <div className="absolute top-2.5 left-2.5 rounded-md px-2.5 py-2 bg-blue text-white text-xs inter">Новинка</div>
         <div 
           className='absolute top-2.5 right-2.5 size-8 flex items-center justify-center bg-white/90 rounded-md cursor-pointer hover:bg-white'
-          onClick={() => setLike(!like)}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setLike(!like);
+          }}
         >
           {like ? <PiHeartFill size={16} className={`text-orange`} /> : <PiHeart size={16} className={`text-orange`} />}
         </div>
@@ -43,34 +53,35 @@ export default function ProductCard({ product, selectProduct }: { product: Produ
             className="object-cover rounded-2xl w-full h-[215px] "
           />
       </div>
-      <div className='flex flex-col px-2'>
-        <div className='flex items-center justify-between mb-2'>
-          <h3 className="rubik text-2xl font-semibold">{product.name}</h3>
-          <span className="text-blue font-bold text-lg inter ">{product.weight}</span>
+      <div className='flex flex-col px-2 flex-1'>
+        <div className='flex items-start justify-between mb-2'>
+          <h3 className="rubik text-2xl font-semibold w-3/4">{product.name}</h3>
+          <span className="text-blue font-bold text-lg inter ">{product.weight}{t('weight')}</span>
         </div>
         <p className="text-gray text-sm inter mb-6">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim...
+          {product.description}
         </p>
-        <div className='flex items-center justify-between'>
+        <div className='flex items-center justify-between mt-auto'>
           <div className="inter text-[28px] font-bold">
             {product.price.toFixed(2)} 
             <span className="text-sm text-gray">{t('currency')}</span>
           </div>
          
-          {add  
-            ? <div className='flex gap-1 items-center inter text-[28px] font-bold h-[48px]'>
-                <Button size="icon" className='text-2xl flex items-center justify-center' onClick={handleRemove}>-</Button>
-                <span className="w-8 text-center">{count}</span>
-                <Button size="icon" className='text-2xl flex items-center justify-center' onClick={() => setCount(count + 1)}>+</Button>
-              </div>
-            :<Button className="bg-orange hover:bg-orange/90 !px-6 h-[48px]" onClick={() => setAdd(true)}>
-              <FaPlus className="text-white  size-[28px]" />
-            </Button> 
-          }
+          <div onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}>
+            {productInBasket  
+              ? <Counter count={productInBasket.count || 1} setCount={(count) => handleChangeQuantity(count)} handleRemove={handleRemoveFromBasket} />
+              : <Button className="bg-orange hover:bg-orange/90 !px-6 h-[48px]" onClick={handleAddToBasket}>
+                  <FaPlus className="text-white  size-[28px]" />
+                </Button> 
+            }
+          </div>
         </div>
       </div>
 
 
-  </div>
+  </Link>
   )
 }

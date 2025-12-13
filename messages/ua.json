@@ -7,6 +7,18 @@
   "weekend-days": "сб-нд",
   "qty": "шт",
   "weight": "г",
+  "delete": "Видалити",
+  "continue":"Продовжити",
+  "apply": "Оформити",
+  "total": "Разом",
+  "new": "Новинка",
+  "login": "Увійти в обліковий запис",
+  "login-button": "Увійти",
+  "login-with-google": "Увійти за допомогою Google",
+  "change-phone": "Змінити номер",
+  "enter-code": "Введіть 4-х значний код, відправлений на номер телефону",
+  "accept-terms": "Я приймаю Умови використання та Політику конфіденційності",
+  "send-again": "Відправити код ще раз",
 
   "completed": "Доставлено",
   "pending": "Готується",
@@ -109,9 +121,10 @@
 
   },
   "catalogue": {
-    "in-stock": "В наявності",
-    "popular-products": "Популярні",
-    "assortment": "Асортимент"
+    "cheap-products": "Дешеві продукти",
+    "popular-products": "Популярні продукти",
+    "assortment": "Асортимент",
+    "recommended": "Рекомендованe"  
   },
   "profile": {
     "history": "Історія замовлень",
@@ -130,6 +143,78 @@
 
     "no-orders": "У вас ще немає замовлень",
     "no-orders-text" : "Тут відображатимуться ваші попередні та активні замовлення, щойно ви зробите перше.",
-    "make-order": "Зробити замовлення"
-  }
+    "make-order": "Зробити замовлення",
+
+    "no-addresses": "У вас ще немає збережених адрес",
+    "no-addresses-text" : "Тут будуть зберігатися адреси на які ви робите замовлення. Адреса збережеться тут автоматично після замовлення",
+    "address-warning": "Зберігається до 5 адрес. При додаванні нової, найстаріша адреса буде видалена.",
+
+    "no-favorites": "У вас ще немає улюблених товарів",
+    "no-favorites-text" : "Додайте сюди товари, щоб повертатися до них знову й знову.",
+    "no-favorites-button": "Зробити перший лайк"
+  },
+  "basket": {
+    "title": "Ваше замовлення",
+    "no-products": "У вас в кошику порожньо",
+    "no-products-text": "Додайте перший товар до вашого кошику, щоб він не сумував",
+    "no-products-button": "Зробити замовлення",
+    "button": "Оформити замовлення",
+    "empty-basket-button": "Зробити замовлення",
+
+    "main-title": "Оформлення замовлення",
+    "main-tooltip": "Авторизуйтеся і після першого замовлення поля заповняться автоматично",
+    "main-button-enter": "Увійти в особистий кабінет",
+
+    "in-basket": "В кошик"
+  },
+  "delivery-form": {
+    "title": "Дані для доставки",
+    "name" : "Ім'я*",
+    "surname" : "Прізвище*",
+    "company" : "Назва фірми (необов’язково)",
+    "address" : "Вулиця та номер будинку*",
+    "postal-code" : "Поштовий індекс*",
+    "city" : "Місто",
+    "village" : "Село",
+    "phone" : "Номер телефону*",
+    "phone-placeholder" : "Введіть номер телефону",
+    "another-address-checkbox": "Накладна на іншу адресу",
+
+    "delivery-type": "Тип доставки",
+    "delivery-type-1": "Самовивіз: (можлива оплата готівкою)",
+    "delivery-type-2": "InPost Paczkomaty: 14,99 zł",
+    "delivery-type-3": "Kurier InPost: 18,99 zł",
+
+    "delivery-type-31": "InPost Paczkomaty: 14,99 zł",
+    "delivery-type-32": "Kurier InPost: 18,99 zł",
+    "post-box-title": "Поштомат*",
+    "post-box-description": "Вибери поштомат",
+
+    "payment-type": "Тип оплати",
+    "payment-type-1": "Card payment with PayU ",
+    "payment-type-2": " Online payment by PayU",
+    "payment-type-3": "Blik",
+
+    "comment": "Коментар",
+    "comment-placeholder": "Примітка до замовлення",
+    "submit": "Підтвердити замовлення",
+    "submit-final": "Оформити замовлення",
+
+    "delivery-cost": "Вартість доставки",
+    "order-cost": "Вартість продукції"
+  },
+  "validation": {
+    "name-min": "Ім'я повинно містити мінімум 2 символи",
+    "surname-min": "Прізвище повинно містити мінімум 2 символи",
+    "address-min": "Адреса повинна містити мінімум 5 символів",
+    "postal-code-min": "Поштовий індекс повинен містити мінімум 4 символи",
+    "phone-min": "Номер телефону повинен містити мінімум 10 символів",
+    "email-invalid": "Невірний формат email",
+    "code-invalid": "Невірний код підтвердження"
+  },
+  "verify-code-title": "Введіть код підтвердження",
+  "verify-code-description": "Ми відправили код на номер {phone}",
+  "verifying": "Перевірка...",
+  "verify-button": "Підтвердити",
+  "sending-code": "Відправка коду..."
 }

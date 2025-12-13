@@ -11,6 +11,7 @@
   --color-light-gray: #686870;
   --color-light-yellow:#F5F2AE;
   --color-light: #F5F5F7;
+  --color-dark: #313133;
   
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -96,7 +97,7 @@
   --color-light-gray: #686870;
   --color-light: #F5F5F7;
   --color-light-yellow:#F5F2AE;
-
+  --color-dark: #313133;
 }
 
 .dark {
