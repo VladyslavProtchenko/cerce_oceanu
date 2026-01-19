@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useRouter } from 'next/navigation';
 import CustomInput from '@/components/CustomInput';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -17,6 +18,7 @@ const loginSchema = z.object({
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function AdminLoginPage() {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -34,9 +36,33 @@ export default function AdminLoginPage() {
   const onSubmit = async (data: LoginFormValues) => {
     loginMutation.mutate(data, {
       onSuccess: (response) => {
-        console.log('Login successful:', response);
+        console.log('✅ Login successful, response:', response);
+        
+        // Получаем токен из ответа: response.tokens.accessToken
+        const token = response?.tokens?.accessToken || response?.token || response?.accessToken;
+        
+        if (!token) {
+          console.error('❌ No token in response!', response);
+          alert('Ошибка: токен не получен от сервера');
+          return;
+        }
+        
+        // Сохраняем токен в localStorage
+        localStorage.setItem('admin-token', token);
+        console.log('💾 Token saved to localStorage:', token.substring(0, 20) + '...');
+        
+        // Проверяем что токен сохранился
+        const savedToken = localStorage.getItem('admin-token');
+        if (savedToken === token) {
+          console.log('✅ Token verified in localStorage');
+        } else {
+          console.error('❌ Token verification failed!');
+        }
+        
+        router.push('/admin');
       },
       onError: (error) => {
+        console.error('❌ Login error:', error);
       },
     });
   };

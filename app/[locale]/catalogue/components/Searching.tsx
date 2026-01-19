@@ -19,10 +19,10 @@ export default function Searching({category}: {category?: string}) {
       <div className="flex items-center gap-5 w-full md:w-auto">
         <CustomSelect 
           className="w-full md:w-auto"
-          options={[{ label: t('catalogue.popular-products'), value: 'popular' }, { label: t('catalogue.cheap-products'), value: 'cheap' }]} 
-          placeholder={t('catalogue.popular-products')} 
+          options={[{ label: t('catalogue.cheap-products'), value: 'cheap' }, { label: t('catalogue.expensive-products'), value: 'expensive' }]} 
+          placeholder={t('catalogue.cheap-products')} 
           value={filter} 
-          onChange={(value) => setFilter(value as 'popular' | 'cheap')} 
+          onChange={(value) => setFilter(value as 'cheap' | 'expensive')} 
         />
       </div>
     </div>

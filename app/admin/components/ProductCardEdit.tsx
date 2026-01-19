@@ -12,7 +12,7 @@ import { useUpdateProductStatus } from "@/hooks/useAdminProducts";
 import { toast } from "sonner"; 
 
 export default function ProductCardEdit({item}: {item: Product  }) {
-  const { name, description, price, weight, imageUrl, id, enabled } = item;
+  const { name, description, price, gramsPerServing, imageUrl, id, inStock } = item;
   const [isDelete, setIsDelete] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const updateStatus = useUpdateProductStatus();
@@ -20,7 +20,7 @@ export default function ProductCardEdit({item}: {item: Product  }) {
 
   const handleUpdateStatus = (checked: boolean) => {
     updateStatus.mutate(
-      { id, enabled: checked },
+      { id, inStock: checked },
       { onSuccess: () => toast.success('Статус товару успішно оновлено!'), onError: (error) => toast.error(`Помилка оновлення статусу: ${error.message}`) }
     );
   }
@@ -49,7 +49,7 @@ export default function ProductCardEdit({item}: {item: Product  }) {
         <div className='flex mt-6 flex-col'>
           <div className='flex items-start justify-between mb-2'>
             <h3 className="rubik text-2xl font-semibold w-3/4">{name}</h3>
-            <span className="text-blue font-bold text-lg inter ">{weight} г</span>
+            <span className="text-blue font-bold text-lg inter ">{gramsPerServing} г</span>
           </div>
           <p className="text-gray text-sm inter mb-6">{description}</p>
         </div>
@@ -60,7 +60,7 @@ export default function ProductCardEdit({item}: {item: Product  }) {
           </div>
           <Switch 
             id="active" 
-            checked={enabled}
+            checked={inStock}
             onCheckedChange={handleUpdateStatus}
             disabled={updateStatus.isPending}
           />

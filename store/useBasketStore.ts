@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { Product } from '@/types/types'
+import { BasketProduct } from '@/types/types'
 
 interface Order {
   name: string;
@@ -22,14 +22,14 @@ interface BasketStore {
   isBasketModalOpen: boolean
   deliveryCost: number
 
-  basket: Product[];
+  basket: BasketProduct[];
 
   order: Order;
   setOrder: (key: keyof Order, value: boolean | string | number) => void;
-  addToBasket: (product: Product) => void;
+  addToBasket: (product: BasketProduct) => void;
   removeFromBasket: (id: number) => void;
   clearBasket: () => void;
-  changeQuantity: (id: number, count: number) => void;
+  changeQuantity: (id: number, quantity: number) => void;
   setValue: (key: string, value: boolean | string | number) => void
 }
 
@@ -54,9 +54,9 @@ export const useBasketStore = create<BasketStore>((set) => ({
   },
   
   setOrder: (key: keyof Order, value: boolean | string | number) => set((state) => ({ order: { ...state.order, [key]: value } })),
-  addToBasket: (product: Product) => set((state) => ({ basket: [...state.basket, product] })),
+  addToBasket: (product) => set((state) => ({ basket: [...state.basket, product] })),
   removeFromBasket: (id: number) => set((state) => ({ basket: state.basket.filter((p) => p.id !== id) })),
-  changeQuantity: (id: number, count: number) => set((state) => ({ basket: state.basket.map((p) => p.id === id ? { ...p, count: count } : p) })),
+  changeQuantity: (id: number, quantity: number) => set((state) => ({ basket: state.basket.map((p) => p.id === id ? { ...p, quantity: quantity } : p) })),
   clearBasket: () => set({ basket: [] }),
   setValue: (key: string, value: boolean | string | number) => set({ [key]: value }),
 }))

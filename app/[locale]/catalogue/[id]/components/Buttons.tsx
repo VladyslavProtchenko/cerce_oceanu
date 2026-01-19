@@ -18,18 +18,18 @@ export default function Buttons({product}: {product: Product}) {
       <div className="rubik text-[32px] font-bold mr-6"> {product.price}{t('currency')} </div>
       <div className='flex mr-2.5 w-[180px] items-center justify-center'>
         {productInBasket  
-          ? <Counter count={productInBasket.count || 1} setCount={(count) => changeQuantity(product.id, count)} handleRemove={() => removeFromBasket(product.id)} />
+          ? <Counter count={productInBasket.quantity || 1} setCount={(count) => changeQuantity(product.id, count)} handleRemove={() => removeFromBasket(product.id)} />
           : <Button 
               className="bg-orange hover:bg-orange/90 !px-6 h-[48px] text-2xl w-[180px]"
-              onClick={() => addToBasket({ ...product, count: 1 })}
+              onClick={() => addToBasket({ ...product, quantity: 1 })}
             >  
               {t('basket.in-basket')} <TbShoppingBagCheck className="size-6" />
             </Button>
         }
       </div>
-      <Button size='icon' variant='outline' className='size-[48px] bg-white hover:bg-white/90 shadow border-none text-orange'>
+      {/* <Button size='icon' variant='outline' className='size-[48px] bg-white hover:bg-white/90 shadow border-none text-orange'>
         {product.isFavorite ? <PiHeartFill  className="size-[24px]" /> : <PiHeart className="size-[24px]" />}
-      </Button>
+      </Button> */}
     </div>
   )
 }

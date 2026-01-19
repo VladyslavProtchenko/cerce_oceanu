@@ -4,18 +4,18 @@ import { Product } from '@/types/types';
 interface CatalogueStore {
   category: string;
   search: string;
-  filter: 'popular' | 'cheap';
+  filter: 'cheap' | 'expensive';
   favorites: Product[];
-  setFilter: (filter: 'popular' | 'cheap') => void;
+  setFilter: (filter: 'cheap' | 'expensive') => void;
   setSearching: (search: string) => void;
 }
 
 export const useCatalogueStore = create<CatalogueStore>((set) => ({
   category: '',
-  filter: 'popular',
+  filter: 'cheap',
   search: '',
   favorites: [],
-  setFilter: (filter: 'popular' | 'cheap') => set({ filter }),
+  setFilter: (filter: 'cheap' | 'expensive') => set({ filter }),
   setSearching: (search: string) => set({ search }),
 }))
 

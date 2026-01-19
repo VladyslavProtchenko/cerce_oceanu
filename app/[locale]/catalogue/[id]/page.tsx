@@ -18,7 +18,6 @@ export default async function ProductPage({ params }: { params: { id: string } }
     return <div>Product not found</div>
   }
 
-
   return (
     <div className='px-[100px] pt-[90px] container pb-[130px]' >
         <ButtonBack />
@@ -33,7 +32,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
             <div className="col-span-1 flex  flex-col py-10 pl-15">
               <div className="rounded-md px-2.5 py-2 bg-blue text-white text-xs inter self-start mb-3"> {t('new')} </div>
               <h1 className="text-[42px] rubik font-bold mb-6">{product.name}</h1>
-              <span className="text-blue font-bold text-2xl inter mb-7">{product.weight} {t('weight')}</span>
+              <span className="text-blue font-bold text-2xl inter mb-7">{product.gramsPerServing} {t('weight')}</span>
               <p className="text-gray text-base inter mb-10">{product.description}</p>
 
               <Buttons product={product} />

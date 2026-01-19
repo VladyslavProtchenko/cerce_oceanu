@@ -18,7 +18,7 @@ export default function BannerCard({item}: {item: Banner}) {
   return (
     <>
       <div key={item.name} className=' flex flex-col relative gap-2'>
-        <Image src={item.imageUrl} alt={item.name} width={222} height={180} className='object-cover rounded-2xl w-full h-[180px]' />
+        <Image src={item.fileUrl} alt={item.name} width={222} height={180} className='object-cover rounded-2xl w-full h-[180px]' />
         <div className='flex items-center justify-between'>
           <h3 className='text-2xl font-bold'>{item.name}</h3>
           <Button variant='outline' className='h-10 bg-white border-none w-14' onClick={() => setIsDelete(true)}>

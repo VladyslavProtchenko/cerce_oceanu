@@ -9,18 +9,33 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useDeleteProduct } from "@/hooks/useAdminProducts";
+import { toast } from "sonner";
+
 export default function DeleteAlert({isDelete, setIsDelete, id, name}: {isDelete: boolean, setIsDelete: (open: boolean) => void, id: number, name: string}) {
   const deleteProduct = useDeleteProduct();
 
   const handleDelete = () => {
     deleteProduct.mutate(id, {
       onSuccess: () => {
+        toast.success('Товар успішно видалено!');
+        setIsDelete(false);
+      },
+      onError: (error) => {
+        toast.error(`Помилка видалення товару: ${error.message}`);
         setIsDelete(false);
       },
     });
   };
+
+  const handleOpenChange = (open: boolean) => {
+    // Не позволяем закрывать окно во время загрузки
+    if (!deleteProduct.isPending) {
+      setIsDelete(open);
+    }
+  };
+
   return (
-    <AlertDialog open={isDelete} onOpenChange={setIsDelete}>
+    <AlertDialog open={isDelete} onOpenChange={handleOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Підтвердження видалення</AlertDialogTitle>
@@ -29,7 +44,9 @@ export default function DeleteAlert({isDelete, setIsDelete, id, name}: {isDelete
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Скасувати</AlertDialogCancel>
+          <AlertDialogCancel disabled={deleteProduct.isPending}>
+            Скасувати
+          </AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
             className="bg-red-500 hover:bg-red-600"

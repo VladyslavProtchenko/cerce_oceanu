@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Banner, CreateBanner } from '@/types/types';
+import { getAuthHeaders } from '@/hooks/useAdminProducts';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://145.239.30.37:3000';
 
@@ -29,10 +30,13 @@ export function useCreateBanner() {
     mutationFn: async (bannerData: CreateBanner): Promise<Banner> => {
       const formData = new FormData();
       formData.append('name', bannerData.name);
-      formData.append('image', bannerData.image);
+      formData.append('file', bannerData.image);
+      
+      const headers = getAuthHeaders();
       
       const response = await fetch(`${API_URL}/banners`, {
         method: 'POST',
+        headers: headers,
         body: formData,
       });
       
@@ -46,6 +50,7 @@ export function useCreateBanner() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-baners'] });
+      queryClient.invalidateQueries({ queryKey: ['banners'] });
     },
   });
 }
@@ -55,17 +60,21 @@ export function useDeleteBanner() {
 
   return useMutation({
     mutationFn: async (id: number): Promise<void> => {
+      const headers = getAuthHeaders();
+      
       const response = await fetch(`${API_URL}/banners/${id}`, {
         method: 'DELETE',
+        headers: headers,
       });
     
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to delete banner');
+        throw new Error(error.error || error.message || 'Failed to delete banner');
       }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-baners'] });
+      queryClient.invalidateQueries({ queryKey: ['banners'] });
     },
   });
 }

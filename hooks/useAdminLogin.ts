@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://145.239.30.37:3000';
 
@@ -6,8 +7,6 @@ interface LoginCredentials {
   email: string;
   password: string;
 }
-
-
 
 export function useAdminLogin() {
   return useMutation({
@@ -31,3 +30,17 @@ export function useAdminLogin() {
   });
 }
 
+export function useAdminLogout() {
+  const router = useRouter();
+  
+  return {
+    logout: () => {
+      // Очищаем токен из localStorage
+      localStorage.removeItem('admin-token');
+      console.log('🚪 Logged out, token removed from localStorage');
+      
+      // Перенаправляем на страницу логина
+      router.push('/login');
+    }
+  };
+}

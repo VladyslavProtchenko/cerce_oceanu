@@ -9,7 +9,6 @@ import {
 import { Filter } from "@/types/types";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import CustomInput from "@/components/CustomInput";
 import CustomSelect from "@/components/CustomSelect";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,7 +20,6 @@ import { Input } from "@/components/ui/input";
 import { createProductSchema } from "@/types/schemas";
 
 
-
 export default function CreateDialog({
   isCreate, 
   setIsCreate, 
@@ -29,26 +27,39 @@ export default function CreateDialog({
   isCreate: boolean;
   setIsCreate: (open: boolean) => void;
 }) {
-  const { mutate } = useCreateProduct();
+  const { mutate, isPending } = useCreateProduct();
   const { register, control, handleSubmit, formState: { errors }, reset } = useForm({
     resolver: zodResolver(createProductSchema),
     defaultValues: {
       name: '',
       category: 'chilled' as Filter,
       description: '',
-      weight: 0,
-      quantity: 0,
       price: '',
+      gramsPerServing: 0,
+      quantityPerServing: 0,
       label: 'none' as const,
-      image: null,
+      file: null,
     },
   });
 
   const onSubmit = (data: any) => {
+    if (!data.file) {
+      toast.error('Завантажте зображення товару');
+      return;
+    }
     const formData = {
-      ...data,
+      name: data.name,
+      category: data.category,
+      description: data.description,
+      price: typeof data.price === 'string' 
+        ? parseFloat(data.price.replace(',', '.')) 
+        : Number(data.price),
+      gramsPerServing: Number(data.gramsPerServing) || 0,
+      quantityPerServing: Number(data.quantityPerServing) || 0,
       label: data.label === 'none' ? null : data.label,
+      file: data.file,
     };
+    
     mutate(formData, {
       onSuccess: () => {
         toast.success('Товар успішно створено!');
@@ -122,17 +133,17 @@ export default function CreateDialog({
               <CustomInput
                 label="Вага порції (г)*"
                 placeholder="Введіть вагу в грамах"
-                name="weight"
+                name="gramsPerServing"
                 register={register}
-                error={errors.weight?.message}
+                error={errors.gramsPerServing?.message}
                 type="number"
               />
               <CustomInput
                 label="Кількість в 1 порції*"
                 placeholder="Введіть кількість штук"
-                name="quantity"
+                name="quantityPerServing"
                 register={register}
-                error={errors.quantity?.message}
+                error={errors.quantityPerServing?.message}
                 type="number"
               />
               <div className="flex flex-col gap-2 relative">
@@ -180,7 +191,7 @@ export default function CreateDialog({
                 )}
               />
               <Controller
-                name="image"
+                name="file"
                 control={control}
                 render={({ field: { onChange, value } }) => (
                   <LoadImage
@@ -192,7 +203,13 @@ export default function CreateDialog({
               />
             </div>
           </div>
-          <Button type="submit" className="self-end">Зберегти</Button>
+          <Button 
+            type="submit" 
+            className="self-end"
+            disabled={isPending}
+          >
+            {isPending ? 'Збереження...' : 'Зберегти'}
+          </Button>
         </form>
       </DialogContent>
     </Dialog>

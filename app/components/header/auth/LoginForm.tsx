@@ -10,16 +10,20 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { FcGoogle } from "react-icons/fc";
 import { phoneSchema } from "@/types/schemas";
-import { useAuth } from "@/hooks/useAuth";
 import { IoChevronBack } from "react-icons/io5";
 import { OTPInput } from "./OTPInput";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useStatesStore } from "@/store/useStatesStore";
-import type { RecaptchaVerifier } from "firebase/auth";
+import { useSignInWithGoogle } from "@/hooks/useAuth";
+import { setupRecaptcha, sendPhoneVerification, verifyPhoneCode, cleanupRecaptcha } from "@/lib/auth";
+import { useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
+import { AUTH_QUERY_KEY } from '@/hooks/useAuth';
+import type { ConfirmationResult } from 'firebase/auth';
 
-declare global {
+declare global {  
   interface Window {
-    recaptchaVerifier?: RecaptchaVerifier;
+    recaptchaVerifier?: any;
   }
 }
 
@@ -29,23 +33,30 @@ type FormValues = {
 
 export default function LoginForm() {
   const { isCodeSent } = useStatesStore();
+  const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
+  
   return (
     <div className='w-full max-w-[460px] absolute top-16 right-2.5 bg-white rounded-xl shadow-xl p-10'>
+      {/* Один общий контейнер для reCAPTCHA */}
+      <div id="recaptcha-container"></div>
+      
       <div style={{ display: isCodeSent ? 'none' : 'block' }}>
-        <PhoneForm />
+        <PhoneForm setConfirmationResult={setConfirmationResult} />
       </div>
       <div style={{ display: isCodeSent ? 'block' : 'none' }}>  
-        <VerificationCode />
+        <VerificationCode confirmationResult={confirmationResult} setConfirmationResult={setConfirmationResult} />
       </div>
     </div>
   );
 }
 
-const PhoneForm = () => {
+const PhoneForm = ({ setConfirmationResult }: { setConfirmationResult: (result: ConfirmationResult) => void }) => {
   const t = useTranslations();
-  const { signInWithGoogle, sendPhoneCode } = useAuth();
+  const signIn = useSignInWithGoogle();
+  const { setIsLoginOpen, setIsCodeSent, setPhoneNumber } = useStatesStore();
   const [loading, setLoading] = useState(false);
-  const { setPhoneNumber, setIsCodeSent } = useStatesStore();
+  const [error, setError] = useState('');
+  
   const {
     control,
     handleSubmit,
@@ -56,26 +67,62 @@ const PhoneForm = () => {
   });
 
   const onSubmit = async (data: FormValues) => {
+    setLoading(true);
+    setError('');
+    
     try {
-      setLoading(true);
-      console.log('📱 Sending SMS code to:', data.phone);
-      await sendPhoneCode(data.phone);
-      setPhoneNumber(data.phone);
+      const phoneNumber = data.phone.startsWith('+') ? data.phone : `+${data.phone}`;
+      console.log('Sending to:', phoneNumber);
+      
+      // Подождите, чтобы DOM был готов
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      // Проверьте, существует ли элемент
+      const container = document.getElementById('recaptcha-container');
+      if (!container) {
+        throw new Error('reCAPTCHA container not found');
+      }
+      
+      // Очистите старый verifier
+      if (window.recaptchaVerifier) {
+        try {
+          window.recaptchaVerifier.clear();
+        } catch (e) {
+          console.warn('Clear error:', e);
+        }
+        window.recaptchaVerifier = undefined;
+      }
+      
+      // Создайте новый
+      const verifier = await setupRecaptcha('recaptcha-container');
+      
+      const confirmation = await  sendPhoneVerification(phoneNumber, verifier);
+      setConfirmationResult(confirmation);
+      setPhoneNumber(phoneNumber);
       setIsCodeSent(true);
-      console.log('✅ SMS code sent successfully!');
-    } catch (error: any) {
-      console.error('❌ Error sending SMS:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-  const handleGoogleLogin = async () => {
-    try {
-      setLoading(true);
-      const user = await signInWithGoogle();
-      console.log(user);
-    } catch (error) {
-      console.error("Google login error:", error);
+    } catch (err: any) {
+      console.error('Error sending code:', err);
+      
+      // Более детальная обработка ошибок
+      if (err.code === 'auth/invalid-phone-number') {
+        setError(t('invalid-phone-number'));
+      } else if (err.code === 'auth/invalid-app-credential') {
+        setError('reCAPTCHA error. Please reload the page.');
+      } else if (err.code === 'auth/too-many-requests') {
+        setError(t('too-many-requests'));
+      } else {
+        setError(err.message || t('error-sending-code'));
+      }
+      
+      // Очистка при ошибке
+      if (window.recaptchaVerifier) {
+        try {
+          window.recaptchaVerifier.clear();
+          window.recaptchaVerifier = undefined;
+        } catch (e) {
+          console.warn('Error clearing recaptcha', e);
+        }
+      }
     } finally {
       setLoading(false);
     }
@@ -110,100 +157,155 @@ const PhoneForm = () => {
             </p>
           )}
         </div>
+        
+        {error && (
+          <p className="text-red-500 text-sm mb-2">
+            {error}
+          </p>
+        )}
+        
         <Button 
           type="submit" 
+          disabled={loading}
           className="w-full h-10 text-base bg-orange text-white rounded hover:bg-orange/90"
         >
-          {t('login-button')}
+          {loading ? t('sending-code') : t('login-button')}
         </Button>
       </form>
+      
       <Separator />
-        <Button 
-          onClick={handleGoogleLogin}
-          disabled={loading}
-          className="w-full h-10 text-base bg-[#333] text-white rounded hover:bg-[#444]"
-        >
-          <FcGoogle className="size-5" />
-          {loading ? t('sending-code') : t('login-with-google')}
+      
+      <Button 
+        onClick={() => {
+          signIn.mutate(undefined, {
+            onSuccess: () => {
+              setIsLoginOpen(false);
+            },
+          });
+        }}
+        disabled={signIn.isPending}
+        className="w-full h-10 text-base bg-[#333] text-white rounded hover:bg-[#444]"
+      >
+        <FcGoogle className="size-5" />
+        {signIn.isPending ? t('loading') : t('login-with-google')}
       </Button>
-      {/* Контейнер для reCAPTCHA */}
-      <div id="recaptcha-container"></div>
     </div>
   );
 };
 
-const VerificationCode = () => {
+const VerificationCode = ({ 
+  confirmationResult, 
+  setConfirmationResult 
+}: { 
+  confirmationResult: ConfirmationResult | null;
+  setConfirmationResult: (result: ConfirmationResult) => void;
+}) => {
   const t = useTranslations();
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
-  const { phoneNumber, setIsCodeSent, setPhoneNumber } = useStatesStore();
-  const { verifyPhoneCode, sendPhoneCode } = useAuth();
+  const [error, setError] = useState('');
+  const { phoneNumber, setIsCodeSent, setPhoneNumber, setIsLoginOpen } = useStatesStore();
+  const queryClient = useQueryClient();
+  const router = useRouter();
 
   const handleVerify = async () => {
-    if (code.length !== 6) {
-      console.error('Code must be 6 digits');
-      return;
-    }
-    if (!acceptTerms) {
-      console.error('Please accept terms');
-      return;
-    }
-
+    if (!confirmationResult) return;
+    
+    setLoading(true);
+    setError('');
+    
     try {
-      setLoading(true);
-      console.log('🔐 Verifying code:', code);
-      const user = await verifyPhoneCode(code);
-      console.log('✅ Phone verification successful! User:', user);
-      // Здесь можно добавить редирект или обновление UI
-    } catch (error: any) {
-      console.error('❌ Verification error:', error);
+      const user = await verifyPhoneCode(confirmationResult, code);
+      queryClient.setQueryData(AUTH_QUERY_KEY, user);
+      setIsLoginOpen(false);
+      router.push('/profile');
+    } catch (err: any) {
+      console.error('Error verifying code:', err);
+      if (err.code === 'auth/invalid-verification-code') {
+        setError(t('invalid-code'));
+      } else if (err.code === 'auth/code-expired') {
+        setError(t('code-expired'));
+      } else {
+        setError(t('invalid-code'));
+      }
     } finally {
       setLoading(false);
     }
   };
 
   const handleResend = async () => {
+    setLoading(true);
+    setError('');
+    
     try {
-      setLoading(true);
-      console.log('📱 Resending SMS code to:', phoneNumber);
-      await sendPhoneCode(phoneNumber);
+      // Очистите старый verifier
+      if (window.recaptchaVerifier) {
+        window.recaptchaVerifier.clear();
+        window.recaptchaVerifier = undefined;
+      }
+      
+      // Очистите контейнер
+      const container = document.getElementById('recaptcha-container');
+      if (container) {
+        container.innerHTML = '';
+      }
+      
+      // Подождите немного
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      const verifier = await setupRecaptcha('recaptcha-container');
+      const confirmation = await sendPhoneVerification(phoneNumber, verifier);
+      setConfirmationResult(confirmation);
       setCode('');
-      console.log('✅ SMS code resent!');
-    } catch (error: any) {
-      console.error('❌ Error resending SMS:', error);
+    } catch (err: any) {
+      console.error('Error resending code:', err);
+      setError(t('error-sending-code'));
     } finally {
       setLoading(false);
     }
   };
 
+  const handleBack = () => {
+    // Очистка
+    if (window.recaptchaVerifier) {
+      try {
+        window.recaptchaVerifier.clear();
+        window.recaptchaVerifier = undefined;
+      } catch (e) {
+        console.warn('Error clearing recaptcha', e);
+      }
+    }
+    const container = document.getElementById('recaptcha-container');
+    if (container) {
+      container.innerHTML = '';
+    }
+    setIsCodeSent(false);
+    setCode('');
+    setError('');
+  };
+
   return (
     <div>
       <div 
-        onClick={() => {
-          // Очищаем reCAPTCHA при возврате к форме телефона
-          if (window.recaptchaVerifier) {
-            try {
-              window.recaptchaVerifier.clear();
-              window.recaptchaVerifier = undefined;
-            } catch (e) {
-              console.warn('Error clearing recaptcha', e);
-            }
-          }
-          const container = document.getElementById('recaptcha-container');
-          if (container) {
-            container.innerHTML = '';
-          }
-          setIsCodeSent(false);
-        }} 
+        onClick={handleBack} 
         className="flex items-center rubik text-orange text-[16px] mb-2.5 cursor-pointer"
       >
         <IoChevronBack size={20} /> {t('change-phone')}
       </div>
+      
       <p className="Rubik text-gray mb-2.5">{t('enter-code')}</p>
       <div className="Poppins font-semibold text-xl mb-6">{phoneNumber}</div>
+      
       <OTPInput value={code} onChange={setCode} />
-      <div className="flex items-start gap-2  my-5 cursor-pointer">
+      
+      {error && (
+        <p className="text-red-500 text-sm my-2">
+          {error}
+        </p>
+      )}
+      
+      <div className="flex items-start gap-2 my-5 cursor-pointer">
         <Checkbox 
           className="mt-1"
           id="accept-terms" 
@@ -213,8 +315,11 @@ const VerificationCode = () => {
         <label 
           htmlFor="accept-terms" 
           className="Rubik text-gray cursor-pointer"
-        >{t('accept-terms')}</label>
+        >
+          {t('accept-terms')}
+        </label>
       </div>
+      
       <div className="flex flex-col gap-2">
         <Button 
           onClick={handleVerify}
@@ -232,7 +337,6 @@ const VerificationCode = () => {
           {t('send-again')} 
         </Button>
       </div>
-      <div id="recaptcha-container"></div>
     </div>
   );
-}
+};

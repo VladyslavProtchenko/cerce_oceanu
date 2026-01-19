@@ -15,6 +15,7 @@
   "total": "Razem",
   "login-button": "Zaloguj się",
   "login-with-google": "Zaloguj się za pomocą Google",
+  "loading": "Ładowanie...",
   "completed": "Dostarczono",
   "pending": "W przygotowaniu",
 
@@ -113,8 +114,9 @@
     "work-time": "Godziny pracy"
   },
   "catalogue": {
-    "cheap-products": "Tanie produkty",
-    "popular-products": "Popularne produkty",
+    "cheap-products": "Tanie",
+    "expensive-products": "Drogie",
+    "popular-products": "Popularne",
     "assortment": "Asortyment",
     "recommended": "Zalecane"
   },
@@ -208,5 +210,10 @@
   "verify-code-description": "Wysłaliśmy kod na numer {phone}",
   "verifying": "Weryfikacja...",
   "verify-button": "Zweryfikuj",
-  "sending-code": "Wysyłanie kodu..."
+  "sending-code": "Wysyłanie kodu...",
+  "error-sending-code": "Błąd wysyłania kodu. Spróbuj ponownie.",
+  "error-google-login": "Błąd logowania przez Google. Spróbuj ponownie.",
+  "error-popup-closed": "Okno logowania zostało zamknięte. Spróbuj ponownie.",
+  "error-popup-blocked": "Okno logowania zostało zablokowane przez przeglądarkę. Zezwól na wyskakujące okna dla tej strony.",
+  "error-unauthorized-domain": "Ta domena nie jest autoryzowana do logowania przez Google. Skontaktuj się z administratorem."
 }

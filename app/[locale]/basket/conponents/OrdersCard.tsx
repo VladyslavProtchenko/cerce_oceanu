@@ -12,7 +12,7 @@ export default function OrdersCard({ type }: { type: 'modal' | 'page' }) {
   const { basket } = useBasketStore();
   const t = useTranslations();
 
-  const total = basket.reduce((acc, item) => acc + item.price * (item.count ?? 1), 0);
+  const total = basket.reduce((acc, item: any) => acc + item.price * (item.quantity ?? 1), 0);
 
   return (
     <div className='flex flex-col bg-white rounded-xl p-5 shadow-lg gap-6 '>
@@ -78,49 +78,3 @@ const TotalPage = ({ total }: { total: number }) => {
     </div>
   )
 }
-
-
-const defaultItems = [
-  {
-    title:'Product 1das f s f dsadf sdadasdsadsa',
-    quantity:1,
-    price:100,
-    image:'/assets/images/street-1.png',
-    weight:276,
-  },
-  {
-    title:'Product 1 sadfdfdsdsf sdd sdsfdfdsfsd',
-    quantity:1,
-    price:100,
-    image:'/assets/images/street-1.png',
-    weight:276,
-  },
-  {
-    title:'Product 1sfsdff sdd fdfdfdff',
-    quantity:1,
-    price:100,
-    image:'/assets/images/street-1.png',
-    weight:276,
-  },
-  {
-    title:'Product 1 dfsffsddfsdsfdsdf',
-    quantity:1,
-    price:100,
-    image:'/assets/images/street-1.png',
-    weight:276,
-  },
-  {
-    title:'Product 1',
-    quantity:1,
-    price:100,
-    image:'/assets/images/street-1.png',
-    weight:276,
-  },
-  {
-    title:'Product 1',
-    quantity:1,
-    price:100,
-    image:'/assets/images/street-1.png',
-    weight:276,
-  },
-]

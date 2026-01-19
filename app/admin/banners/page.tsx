@@ -1,26 +1,14 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import Image from "next/image";
-import { FiTrash2 } from "react-icons/fi";
 import CreateBaner from "./components/CreateBaner";
-import DeleteAlert from "../components/DeleteAlert";
 import BannerCard from "./components/BannerCard";
+import { useBanners } from "@/hooks/useBanners";
 export default function AdminPage() {
+  const { data: banners =[]} = useBanners();
   const [isCreate, setIsCreate] = useState(false);
-  const menuItems = [
-    {
-      id: 1,
-      name: 'Марінована продукція',
-      imageUrl: '/assets/images/street-1.png',
-    },
-    {
-      id: 2,
-      name: 'Банер 2',
-      imageUrl: '/assets/images/street-2.png',
-    },
-  ]
 
+  console.log(banners, 'banners');
   
   return (
     <div className='w-full flex-1 p-5 flex flex-col max-w-[1440px] mx-auto'>
@@ -29,7 +17,7 @@ export default function AdminPage() {
       </div>
 
       <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3  gap-5'>
-        {menuItems.map((item) => (
+        {banners.map((item) => (
           <BannerCard key={item.id} item={item} />
         ))}
       </div>

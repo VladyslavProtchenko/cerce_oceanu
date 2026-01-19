@@ -19,18 +19,18 @@ export const phoneSchema = z.object({
 
 export const createProductSchema = z.object({
   name: z.string().min(1, 'Назва обов\'язкова'),
-  category: z.enum(['chilled', 'frozen', 'ready', 'marinated', 'snacks'], {
+  category: z.enum(['chilled', 'frozen', 'ready', 'marinated', 'snacks', 'other'], {
     message: 'Категорія обов\'язкова',
   }),
   description: z.string().min(1, 'Опис обов\'язковий'),
-  weight: z.coerce.number().min(1, 'Вага повинна бути більше 0'),
-  quantity: z.coerce.number().min(1, 'Кількість повинна бути більше 0'),
+  gramsPerServing: z.coerce.number().min(1, 'Вага повинна бути більше 0'),
+  quantityPerServing: z.coerce.number().min(1, 'Кількість повинна бути більше 0'),
   price: z.string().transform((val) => {
     const normalized = val.replace(',', '.');
     return Number(normalized);
   }).pipe(z.number().gt(0, 'Ціна повинна бути більше 0')),
   label: z.enum(['top', 'new', 'none']).optional(),
-  image: z.instanceof(File).nullable(),
+  file: z.instanceof(File).nullable(),
 });
 
 export type CreateProductSchema = z.infer<typeof createProductSchema>;

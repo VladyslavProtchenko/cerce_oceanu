@@ -4,7 +4,7 @@ import { LiaHistorySolid } from "react-icons/lia";
 import { PiMapPinThin } from "react-icons/pi";
 import { CiHeart } from "react-icons/ci";
 import { IoIosLogOut } from "react-icons/io";
-
+import { useLogout } from "@/hooks/useAuth";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -31,9 +31,9 @@ export default function ProfileMenu() {
       href: '/profile/favorites',
       icon: <CiHeart size={20} />
     },
-
-
   ]
+  const logout = useLogout(); 
+
   return (
     <>
       <div className="bg-white rounded-2xl p-5 flex flex-col">
@@ -63,7 +63,9 @@ export default function ProfileMenu() {
               </Link>
             );
           })}
-          <div className="flex items-center gap-2 rubik text-sm font-medium  py-2.5 hover:bg-orange/5 px-5 rounded text-gray cursor-pointer">
+          <div 
+            onClick={() => logout.mutate()}
+            className="flex items-center gap-2 rubik text-sm font-medium  py-2.5 hover:bg-orange/5 px-5 rounded text-gray cursor-pointer">
             <div className='size-9 bg-white flex items-center justify-center rounded'><IoIosLogOut size={20} /></div>
             {t('profile.logout')}
           </div>

@@ -13,19 +13,19 @@ import { Product } from "@/types/types";
 export default function ProductCard({ product }: { product: Product }) {
   const { addToBasket, removeFromBasket, basket, changeQuantity } = useBasketStore();
   const productInBasket = basket.find((p) => p.id === product.id);
-  const [like, setLike] = useState(product.isFavorite || false);
+  // const [like, setLike] = useState(product.isFavorite || false);
   const t = useTranslations();
 
   const handleRemoveFromBasket = () => {
-    if(productInBasket?.count && productInBasket.count > 1) changeQuantity(product.id, productInBasket.count - 1);
+    if(productInBasket?.quantity && productInBasket.quantity > 1) changeQuantity(product.id, productInBasket.quantity - 1);
     else removeFromBasket(product.id);
   }
 
   const handleAddToBasket = () => {
-    addToBasket({ ...product, count: 1 });
+    addToBasket({ ...product, quantity: 1 });
   }
-  const handleChangeQuantity = (count: number) => {
-    changeQuantity(product.id, count);
+  const handleChangeQuantity = (quantity: number) => {
+    changeQuantity(product.id, quantity);
   }
 
   return (
@@ -40,13 +40,13 @@ export default function ProductCard({ product }: { product: Product }) {
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            setLike(!like);
+            // setLike(!like);
           }}
         >
-          {like ? <PiHeartFill size={16} className={`text-orange`} /> : <PiHeart size={16} className={`text-orange`} />}
+          {/* {like ? <PiHeartFill size={16} className={`text-orange`} /> : <PiHeart size={16} className={`text-orange`} />} */}
         </div>
         <Image
-            src={product.image}
+            src={product.imageUrl || ''}
             alt={product.name}
             width={275}
             height={215}
@@ -56,7 +56,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className='flex flex-col px-2 flex-1'>
         <div className='flex items-start justify-between mb-2'>
           <h3 className="rubik text-2xl font-semibold w-3/4">{product.name}</h3>
-          <span className="text-blue font-bold text-lg inter ">{product.weight}{t('weight')}</span>
+          <span className="text-blue font-bold text-lg inter ">{product.gramsPerServing}{t('weight')}</span>
         </div>
         <p className="text-gray text-sm inter mb-6">
           {product.description}
@@ -72,7 +72,7 @@ export default function ProductCard({ product }: { product: Product }) {
             e.stopPropagation();
           }}>
             {productInBasket  
-              ? <Counter count={productInBasket.count || 1} setCount={(count) => handleChangeQuantity(count)} handleRemove={handleRemoveFromBasket} />
+              ? <Counter count={productInBasket.quantity || 1} setCount={(quantity) => handleChangeQuantity(quantity)} handleRemove={handleRemoveFromBasket} />
               : <Button className="bg-orange hover:bg-orange/90 !px-6 h-[48px]" onClick={handleAddToBasket}>
                   <FaPlus className="text-white  size-[28px]" />
                 </Button> 

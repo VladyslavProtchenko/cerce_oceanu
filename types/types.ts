@@ -1,16 +1,21 @@
 
 export type Filter = 'chilled' | 'frozen' | 'ready' | 'marinated' | 'snacks';
-
+export type Label = 'none' | 'top' | 'new';
 export type Product = {
   id: number;
   name: string;
   description: string;
   price: number;
-  weight: number;
-  quantity: number;
+  gramsPerServing: number;
+  quantityPerServing: number;
   imageUrl: string;
   category: Filter;
-  enabled: boolean;
+  inStock: boolean;
+  label: Label;
+}
+
+export type BasketProduct = Product & {
+  quantity: number;
 }
 
 
@@ -19,11 +24,11 @@ export type CreateProduct = {
   category: Filter;
   description: string;
   price: number;
-  weight: number;
-  quantity: number;
-  label: string | null;
-  image: File;
-  enabled: boolean;
+  gramsPerServing: number;
+  quantityPerServing: number;
+  label: Label;
+  file?: File; 
+  enabled?: boolean;
 }
 
 export type CreateBanner = {
@@ -34,7 +39,7 @@ export type CreateBanner = {
 export type Banner = {
   id: number;
   name: string;
-  imageUrl: string;
+  fileUrl: string;
 }
 
 export type Modal = {

@@ -58,7 +58,7 @@ export default function Basket() {
           <Button 
             className={cn(
               pathname === buttons[1].href && ' text-orange border-orange',
-              "flex items-center gap-2 shadow-none rounded-2xl ", 
+              "flex lg:hidden items-center gap-2 shadow-none rounded-2xl ", 
             )} 
             variant="outline" 
             size="icon-lg"
